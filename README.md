@@ -1,1816 +1,246 @@
-<div align="center">
+<p align="center">
+  <img src="docs/media/hero.webp" width="100%" alt="DEATH STAR: the Ringmast4r top hat turns inside a glass globe whose continents are made of the characters the program draws with, while red streaks fly in from every side and end on the glass in a ring">
+</p>
 
-<img width="100%" alt="DEATH STAR" src="https://capsule-render.vercel.app/api?type=waving&color=0:000000,100:8A203C&height=220&section=header&text=DEATH%20STAR&fontSize=60&fontColor=ffffff&animation=twinkling&fontAlignY=35&desc=Windows%20%7C%20Linux%20%7C%20Python%20%7C%20Visualization&descSize=16&descAlignY=58"/>
+<p align="center"><b>RINGMAST4R</b>&nbsp;&nbsp;·&nbsp;&nbsp;VERSION 1.6.4&nbsp;&nbsp;·&nbsp;&nbsp;WINDOWS AND LINUX&nbsp;&nbsp;·&nbsp;&nbsp;7 THEMES&nbsp;&nbsp;·&nbsp;&nbsp;UP TO 20 PICTURES A SECOND</p>
 
-`Windows` `Linux` [`Python`](https://www.python.org/) `Visualization` - Educational cybersecurity tool that visualizes network attacks on a 3D ASCII globe. Real-time firewall log analysis with IP geolocation, threat intelligence, and interactive terminal dashboard. 100% local and defensive.
+<p align="center">
+<a href="./version_info.txt"><img src="https://img.shields.io/badge/Version-1.6.4-8A203C?style=for-the-badge&labelColor=000000" alt="Version 1.6.4"></a>
+<a href="#-turn_the_log_on"><img src="https://img.shields.io/badge/Reads-Windows_Firewall_%2B_UFW-8A203C?style=for-the-badge&labelColor=000000" alt="Reads the logs of Windows Firewall and UFW"></a>
+<a href="#-tech_stack---full"><img src="https://img.shields.io/badge/Python-blessed_%2B_psutil-000000?style=for-the-badge&labelColor=000000&logo=python&logoColor=white" alt="Python with blessed and psutil"></a>
+<a href="#-keys_and_options"><img src="https://img.shields.io/badge/Themes-7-8A203C?style=for-the-badge&labelColor=000000" alt="7 themes"></a>
+<a href="./LICENSE"><img src="https://img.shields.io/badge/Licence-BSD_2--Clause-000000?style=for-the-badge&labelColor=000000" alt="BSD 2-Clause licence"></a>
+</p>
 
-[![Typing SVG](https://readme-typing-svg.herokuapp.com?font=Fira+Code&weight=600&size=20&pause=1000&color=8A203C&center=true&vCenter=true&multiline=true&repeat=true&width=950&height=90&lines=Educational+cybersecurity+tool+that+visualizes+network+attacks+on+a+3D...%3BWindows+%2F+Linux+%2F+Python+%2F+Visualization)](https://git.io/typing-svg)
-
-![Existing project screenshot or recording](cmd_b5byTMbUqk.gif)
+<p align="center">
+<a href="https://github.com/Ringmast4r/DEATH_STAR/stargazers"><img src="https://img.shields.io/github/stars/Ringmast4r/DEATH_STAR?style=flat-square&color=8A203C&labelColor=000000" alt="Stars"></a>
+<a href="https://github.com/Ringmast4r/DEATH_STAR/network/members"><img src="https://img.shields.io/github/forks/Ringmast4r/DEATH_STAR?style=flat-square&color=8A203C&labelColor=000000" alt="Forks"></a>
+<a href="https://github.com/Ringmast4r/DEATH_STAR/commits/main"><img src="https://img.shields.io/github/last-commit/Ringmast4r/DEATH_STAR?style=flat-square&color=8A203C&labelColor=000000" alt="Last commit"></a>
+</p>
 
 <br>
 
-[![Project](https://img.shields.io/badge/Project-DEATH__STAR-8A203C?style=for-the-badge&logo=github&logoColor=white)](https://github.com/Ringmast4r/DEATH_STAR)
-[![Format](https://img.shields.io/badge/Format-Linux-000000?style=for-the-badge&logo=github&logoColor=white)](https://github.com/Ringmast4r/DEATH_STAR/tree/main)
-
-[![Stars](https://img.shields.io/github/stars/Ringmast4r/DEATH_STAR?style=flat-square&color=8A203C)](https://github.com/Ringmast4r/DEATH_STAR/stargazers)
-[![Forks](https://img.shields.io/github/forks/Ringmast4r/DEATH_STAR?style=flat-square&color=8A203C)](https://github.com/Ringmast4r/DEATH_STAR/network/members)
-[![Repo Size](https://img.shields.io/github/repo-size/Ringmast4r/DEATH_STAR?style=flat-square&color=8A203C)](https://github.com/Ringmast4r/DEATH_STAR)
-[![Last Commit](https://img.shields.io/github/last-commit/Ringmast4r/DEATH_STAR?style=flat-square&color=8A203C)](https://github.com/Ringmast4r/DEATH_STAR/commits/main)
-
-</div>
-
----
-
-# DEATH STAR 💀⭐
-
-
-
-**Real-time network attack visualization on a 3D ASCII globe with neofetch-style system info**
-
-
-
-Monitor YOUR computer for incoming connection attempts, port scans, and firewall blocks - all displayed on a beautiful rotating 3D globe with smooth animations and vibrant colors.
-
-
-
-![Python](https://img.shields.io/badge/Python-3.7+-blue)
-
-![Platform](https://img.shields.io/badge/Platform-Windows%20%7C%20Linux-green)
-
-![License](https://img.shields.io/badge/License-BSD%202--Clause-blue)
-
-![Version](https://img.shields.io/badge/Version-1.6.4-brightgreen)
-
-
-
-Created by **ringmast4r** | **Version:** v1.6.4 ([SemVer](https://semver.org/))
-
-
-
----
-
-
-
-<a id="-preview"></a>
-## `> preview`
-
-
-
-![DEATH STAR in action](cmd_b5byTMbUqk.gif)
-
-
-
----
-
-
-
-<a id="-what-does-this-do"></a>
-## `> what_does_this_do`
-
-
-
-**DEATH STAR monitors YOUR computer** with a stunning terminal dashboard featuring:
-
-
-
-- 💀 **Death Star Mode** - Toggle between spinning globe and static Death Star ASCII art
-
-- 🌍 **3D Spinning ASCII Globe** - Smooth 30 FPS rotation with lighting effects
-
-- 📊 **Live Attack Feed** - Real-time display of blocked connections with IP geolocation and threat intelligence
-
-- 🔒 **Port Scan Detection** - Automatically detects 5+ ports scanned within 60 seconds
-
-- 🌐 **IPv6 Support** - Full support for IPv6 addresses (link-local, localhost, unique local)
-
-- 💻 **Enhanced System Info** - Shows OS, Architecture, BIOS, CPU, GPU, CPU Load/Temp, RAM, Disk, Battery, Network type, and more
-
-- 🎨 **7 Beautiful Themes** - Matrix, Amber, Nord, Dracula, Mono, Rainbow, and Skittles
-
-- 🌈 **16-Color Skittles Mode** - Fully randomized candy colors across the globe
-
-- ⚡ **Flicker-Free Rendering** - Using blessed library for smooth 30 FPS terminal control
-
-- 🎮 **Interactive Controls** - Death Star toggle, theme switching, lighting effects, pause, and plus mode
-
-- 🖥️ **Cross-platform** - Works on Windows and Linux
-
-
-
----
-
-
-
-<a id="-educational--defensive-security-tool"></a>
-## `> educational__defensive_security_tool`
-
-
-
-**DEATH STAR is a 100% defensive, educational, open-source security tool.**
-
-
-
-### Purpose & Ethics
-
-
-
-This tool is designed **exclusively** for:
-
-- ✅ **Monitoring YOUR OWN computer** - Visualize firewall blocks on your system
-
-- ✅ **Educational purposes** - Learn about network security, port scans, and attack patterns
-
-- ✅ **Defensive security** - Understand what threats target your network
-
-- ✅ **Security awareness** - Help non-technical users understand network traffic
-
-- ✅ **Open-source learning** - Study real-time log parsing and data visualization
-
-
-
-### What This Tool Does (and Doesn't Do)
-
-
-
-**✅ DOES:**
-
-- Reads firewall logs from **YOUR computer only**
-
-- Displays blocked connection attempts in real-time
-
-- Provides educational context about network protocols and services
-
-- Helps you understand what's targeting your system
-
-- All data stays **100% local** - nothing is uploaded or shared
-
-
-
-**❌ DOES NOT:**
-
-- Attack, scan, or probe other systems
-
-- Collect credentials or sensitive data
-
-- Perform any offensive security actions
-
-- Access other people's networks or systems
-
-- Send any data outside your computer
-
-
-
-### Privacy & Security Principles
-
-
-
-- 🔒 **Read-only access** - Only reads existing firewall logs, never modifies anything
-
-- 🏠 **100% local** - All processing happens on your computer
-
-- 🔐 **No telemetry** - No tracking, analytics, or data collection
-
-- 📖 **Open source** - Full transparency, audit the code yourself
-
-- 🎓 **Educational first** - Built to teach, not to exploit
-
-
-
-### Legal & Responsible Use
-
-
-
-**This tool should ONLY be used:**
-
-- On systems **you own** or have **explicit permission** to monitor
-
-- For **learning** about network security and defensive practices
-
-- To **understand** what threats exist in the real world
-
-- As a **visualization tool** for your own firewall logs
-
-
-
-**Misuse Policy:**
-
-- The developers **do not support** any malicious or unauthorized use
-
-- Using this tool to monitor networks you don't own is **illegal and unethical**
-
-- This tool is for **defense and education**, not offense
-
-
-
-### For Security Researchers & Educators
-
-
-
-DEATH STAR is an excellent tool for:
-
-- Teaching students about network protocols and firewall behavior
-
-- Demonstrating real-world attack patterns in a safe, controlled environment
-
-- Explaining IPv4/IPv6 addressing, port scanning, and threat assessment
-
-- Visualizing abstract security concepts with real-time data
-
-- Workshops on defensive security and incident response
-
-
-
-**By using this tool, you agree to use it responsibly and ethically.**
-
-
-
----
-
-
-
-<a id="-latest-features-v162"></a>
-## `> latest_features_v162`
-
-
-
-### Clean Repository Structure 🎯 **NEW!**
-
-- **Minimal Footprint** - GitHub repository contains only files needed by end users
-
-- **6 Essential Files** - Just the executable, source code, docs, and testing tools
-
-- **No Clutter** - Developer tools (build scripts, signing tools) kept local only
-
-- **Easy Access** - Download and run without confusion
-
-
-
-### Performance Improvements 🚀 (v1.6.1)
-
-- **5x Faster Live Feed** - Reduced polling from 50ms to 10ms for near-instant updates
-
-- **Real-time Responsiveness** - Entries appear within 10-20ms of being logged
-
-- **Optimized for Speed** - Minimal CPU impact while maximizing detection speed
-
-
-
-### Attack Data Logging 📊 **NEW!**
-
-- **Automatic CSV Logging** - Saves all attack data to `logs/` directory
-
-- **Daily Rotation** - New file each day: `attacks_YYYY-MM-DD.csv`
-
-- **12 Data Columns** - Timestamp, IPs, Port, Protocol, Service, Country, City, ISP, Threat Level, Attack Type, Action
-
-- **Excel Compatible** - Open directly in Excel or Google Sheets
-
-- **Thread-Safe** - No performance impact on dashboard
-
-- **Privacy First** - All data stays on your computer
-
-
-
-Example log file:
-
-```csv
-
-Timestamp,Source_IP,Dest_IP,Port,Protocol,Service,Country,City,ISP,Threat_Level,Attack_Type,Action
-
-2025-10-05 15:30:22,45.76.142.23,10.0.0.226,22,TCP,SSH,US,New York,DigitalOcean,CLOUD,PROBE,DROP
-
+## `> what_is_this`
+
+```text
+you@deathstar:~$ cat death-star.txt
+
+  NAME:      DEATH STAR
+  READS:     the log your own firewall keeps of what it blocked
+  SHOWS:     each block in a live feed, beside a turning globe made of characters
+  EXPLAINS:  what the address is, what the port is for, whether to worry
+  KEEPS:     every line in a CSV file, one file a day, on your computer
+  SENDS:     each public address it sees to ip-api.com, to learn its country and network. Nothing else
+  STATUS:    [ 1.6.4 ]
 ```
 
+Your firewall turns away strangers all day and tells nobody. DEATH STAR reads the log it keeps and puts it on the screen as it happens: who knocked, on which door, from where. It only reads. It does not scan, probe or block anything, and it looks at no machine but the one it runs on.
 
+It is a terminal program: one Python file, two libraries. `python dashboard.py --demo` shows it with made-up traffic before you have set anything up.
 
-### Enhanced Operator Mode 🎯 (v1.5.0)
+`Windows` `Linux` [`Python`](https://www.python.org/) [`blessed`](https://github.com/jquast/blessed) [`psutil`](https://github.com/giampaolo/psutil) `Firewall log` `Terminal` `ASCII` `Visualization` - the blocks your firewall makes, live, beside a globe drawn in characters.
 
-- **Press 'O' for Detailed Analysis** - Educational panel explains what you're seeing
+<br>
 
-- **IP Type Identification** - Explains IPv6 Link-Local, Multicast, Private IPs, Public IPs
+## `> screens`
 
-- **Service Descriptions** - Detailed info on common ports (mDNS, SSH, RDP, SMB, HTTP, etc.)
+<p align="center"><img src="docs/media/demo.webp" width="100%" alt="One run of the program in a terminal: the name appears out of noise, then the dashboard with the turning globe, the live feed and the system panel; the attack details open, operator mode explains the busiest address, the Death Star takes the globe's place, and the seven themes go by"></p>
 
-- **Smart Verdicts** - Tells you if traffic is normal/harmless or potentially malicious
+One run of `python dashboard.py --demo-screenshot`, version 1.6.4, on December 11, 2026: what the program drew in a terminal of 236 by 60 characters, played back at the speed it came, with each key shown as it was pressed. The addresses, the places and the machine in the lower panel are the demo's made-up ones. [How it was filmed](tools/readme/record_dashboard.py).
 
-- **Educational Context** - Explains what each service does, why it's blocked, and common uses
+<p align="center"><img src="cmd_b5byTMbUqk.gif" width="100%" alt="The same program filmed in a Windows Terminal window, in the Rainbow theme"></p>
 
-- **Perfect for Non-Technical Users** - Translates technical network data into plain language
+And in a real window: Windows Terminal, filmed for version 1.6.4.
 
+<br>
 
+## `> what_it_does`
 
-Example Analysis:
+<p align="center"><img src="docs/media/tile-globe.webp" width="100%" alt="A globe made of characters: the whole globe as the program draws it, and a part of it close up where every character can be read"></p>
+<p align="center"><img src="docs/media/tile-live-feed.webp" width="100%" alt="Every block, as it lands: the live feed with time, source, destination, port, protocol, status, service, country and kind of network"></p>
+<p align="center"><img src="docs/media/tile-attack-details.webp" width="100%" alt="A opens the newest one: the attack details panel with address, place, provider, port, protocol, time and number of attempts"></p>
+<p align="center"><img src="docs/media/tile-operator-mode.webp" width="100%" alt="O says what you are looking at: operator mode's analysis of the most active source, with a verdict in plain words"></p>
+<p align="center"><img src="docs/media/tile-death-star.webp" width="100%" alt="D for Death Star: the station drawn in characters in place of the globe, whole and close up"></p>
+<p align="center"><img src="docs/media/tile-themes.webp" width="100%" alt="Seven themes, one key: the globe in Matrix, Amber, Nord, Dracula, Mono, Rainbow and Skittles, and dimmed with L"></p>
+<p align="center"><img src="docs/media/tile-stats.webp" width="100%" alt="The machine it guards: the system panel with address, system, hardware, load, memory, disk and uptime of the demo's made-up machine"></p>
 
-```
+<br>
 
-SOURCE IP: fe80::b622:82ab:8074:9290
+## `> run_it`
 
-  Type: IPv6 Link-Local
-
-  Meaning: A device on your local network (not internet)
-
-  Assessment: Safe - Private network device
-
-
-
-TARGET PORT: 5353 (mDNS - Multicast DNS)
-
-  Purpose: Device discovery on local networks
-
-  Common Uses: Printers, Apple devices (AirPlay/AirDrop), smart home
-
-  Why Blocked: Windows Firewall blocks multicast by default
-
-
-
-VERDICT:
-
-  This is NORMAL, HARMLESS local network traffic.
-
-  Your devices are doing routine network discovery.
-
-  Not an attack - just standard network operations.
-
-```
-
-
-
----
-
-
-
-<a id="-core-features"></a>
-## `> core_features`
-
-
-
-### Enhanced Globe Rendering
-
-- **Smooth 20 FPS Animation** - Optimized for performance and smooth rotation
-
-- **50-second rotation period** - Complete revolution every 50 seconds (adjustable)
-
-- **ASCII Character Progression** - Full gradient: @ → # → % → o → = → + → - → . → `
-
-- **Lighting Effects** - Optional dimming/shading effect (toggle with 'L')
-
-- **Plus Mode** - Simplified rendering with '+' characters (toggle with 'P')
-
-- **Anti-aliasing** - Boosted density for sharper symbols and better land/ocean contrast
-
-- **Skip Animation** - Press Enter during startup to skip intro animation
-
-
-
-### Vibrant Color Themes
-
-- **Rainbow Mode** - 7-color spectrum with fluorescent RGB values
-
-- **Skittles Mode** - 16 vibrant candy colors with pseudo-random distribution
-
-- **No Color Banding** - Fixed solid cyan/purple rows with proper randomization
-
-- **True RGB Colors** - Direct ANSI escape codes for Windows 10+ VT100 support
-
-
-
-### Death Star Mode
-
-- **Static ASCII Art** - Beautiful Death Star visualization with superlaser dish detail
-
-- **Dynamic Scaling** - Automatically sizes to match globe dimensions
-
-- **Theme Support** - Works with all 7 color themes including Rainbow and Skittles
-
-- **Lighting Effects** - Press 'L' to dim/brighten the Death Star
-
-- **Seamless Toggle** - Press 'D' to switch between Death Star and Globe instantly
-
-
-
-### Enhanced Stats Panel
-
-- **Expanded System Info**:
-
-  - OS (Windows 10/11 build, Linux distro)
-
-  - Architecture (x64, ARM64, etc.)
-
-  - BIOS Version
-
-  - Hostname
-
-  - Network Type (WiFi/Ethernet)
-
-  - Terminal Type (Windows Terminal, CMD, PowerShell, etc.)
-
-  - Screen Resolution
-
-  - Motherboard
-
-  - CPU model
-
-  - CPU Load (real-time percentage)
-
-  - CPU Temperature (if available)
-
-  - GPU model (NVIDIA GeForce RTX, Intel UHD, etc.)
-
-  - RAM (Total / Used with percentage)
-
-  - Disk (Total / Used with percentage)
-
-  - Battery (percentage, status, time remaining - laptops only)
-
-  - System Uptime
-
-- **Clean Layout** - User@Host header with system details below
-
-
-
-### Interactive Controls
-
-- **D** - Toggle Death Star mode (switch between globe and Death Star)
-
-- **O** - Toggle Operator Mode (detailed analysis with IP/service explanations)
-
-- **T** - Cycle through 7 themes (instant switching)
-
-- **L** - Toggle lighting/dimming effect on/off
-
-- **P** - Toggle plus mode (simplify rendering)
-
-- **A** - Toggle Attack Details panel (show detailed info on latest attack)
-
-- **Space** - Pause/Resume globe rotation
-
-- **C** - Toggle control legend
-
-- **Enter** - Skip startup animation (during intro only)
-
-- **Q** or **Ctrl+C** - Exit
-
-
-
----
-
-
-
-<a id="-quick-start"></a>
-## `> quick_start`
-
-
-
-Choose your platform:
-
-
-
----
-
-
-
-### 🪟 **WINDOWS INSTALLATION**
-
-
-
-**Step 1: Clone the repository**
-
-```cmd
-
+```bash
 git clone https://github.com/Ringmast4r/DEATH_STAR.git
-
 cd DEATH_STAR
-
+pip install -r requirements.txt        # blessed and psutil
+python dashboard.py --demo             # made-up traffic, nothing to set up
 ```
 
+| | Windows | Linux |
+|:--|:--|:--|
+| **Install** | `pip install blessed psutil` | `sudo apt install python3-blessed python3-psutil`, or `pip3 install blessed psutil --break-system-packages` where apt has no such packages |
+| **Demo** | `python dashboard.py --demo` | `python3 dashboard.py --demo` |
+| **Your own firewall** | `python dashboard.py` in a terminal opened as administrator, which is what reading the firewall's log takes | `sudo python3 dashboard.py` |
+| **Without Python** | [`DEATH_STAR.exe`](DEATH_STAR.exe), the same version 1.6.4 as one file. It asks for administrator rights. It is not signed, so Windows shows a warning with “Unknown publisher” | |
 
+If the program finds no firewall log, or one that has not been written to lately, it says so, shows how to turn logging on, and offers to go on with made-up traffic.
 
-**Step 2: Install dependencies**
+On a Mac the demo should run the same way, but macOS keeps no log this program reads, and we have not tried it there.
 
-```cmd
+<br>
 
-pip install blessed psutil
+## `> turn_the_log_on`
 
-```
+A firewall does not write down what it blocks until it is told to.
 
+**Windows Firewall**
 
+1. Press `Win + R`, type `wf.msc`, press Enter.
+2. Right-click **Windows Defender Firewall with Advanced Security on Local Computer** at the top of the left column, and choose **Properties**.
+3. On each of the three tabs (**Domain Profile**, **Private Profile**, **Public Profile**): under **Logging** click **Customize...**, set **Log dropped packets** to **Yes**, click **OK**.
+4. Click **Apply**, then **OK**.
 
-**Step 3: Run DEATH STAR**
+The log is `C:\Windows\System32\LogFiles\Firewall\pfirewall.log`. Windows writes to it in batches, so new lines can arrive together, up to a minute after the packets did.
 
-```cmd
+[`test_firewall.bat`](test_firewall.bat) makes lines to look at. Run it as administrator while DEATH STAR is open: it adds temporary rules that block a few outgoing connections, tries those connections so that Windows logs them, and removes its rules again.
 
-# Demo mode (no firewall setup needed)
-
-python dashboard.py --demo
-
-
-
-# OR with real firewall logs (requires admin)
-
-python dashboard.py
-
-```
-
-
-
-**🎯 Want the EXE version?**
-
-1. Run `build.bat` to create `dist\DEATH_STAR.exe`
-
-2. Double-click the EXE and allow admin access
-
-3. Done!
-
-
-
----
-
-
-
-### 🐧 **LINUX INSTALLATION (Kali/Debian/Ubuntu)**
-
-
-
-**Step 1: Clone the repository**
+**Linux, with UFW**
 
 ```bash
-
-git clone https://github.com/Ringmast4r/DEATH_STAR.git
-
-cd DEATH_STAR
-
-```
-
-
-
-**Step 2: Install dependencies**
-
-
-
-**Option A - via apt (recommended for Kali/Debian/Ubuntu):**
-
-```bash
-
-sudo apt install python3-blessed python3-psutil
-
-```
-
-
-
-**Option B - via pip (if apt packages not available):**
-
-```bash
-
-pip3 install blessed psutil --break-system-packages
-
-```
-
-
-
-**Step 3: Run DEATH STAR**
-
-```bash
-
-# Demo mode (no firewall setup needed)
-
-python3 dashboard.py --demo
-
-
-
-# OR with real firewall logs (requires sudo)
-
-sudo python3 dashboard.py
-
-```
-
-
-
----
-
-
-
-### 🍎 **macOS INSTALLATION**
-
-
-
-**Step 1: Clone the repository**
-
-```bash
-
-git clone https://github.com/Ringmast4r/DEATH_STAR.git
-
-cd DEATH_STAR
-
-```
-
-
-
-**Step 2: Install dependencies**
-
-```bash
-
-pip3 install blessed psutil
-
-```
-
-
-
-**Step 3: Run DEATH STAR**
-
-```bash
-
-# Demo mode (no firewall setup needed)
-
-python3 dashboard.py --demo
-
-
-
-# OR with real firewall logs (requires sudo)
-
-sudo python3 dashboard.py
-
-```
-
-
-
----
-
-
-
-### 🎨 Available Themes
-
-
-
-Try different color schemes:
-
-- `--theme matrix` - Green hacker aesthetic (default)
-
-- `--theme rainbow` - 7-color spectrum
-
-- `--theme skittles` - 16 random candy colors
-
-- `--theme dracula` - Dark with magenta
-
-- `--theme nord` - Cool cyan
-
-- `--theme amber` - Retro orange CRT
-
-- `--theme mono` - Black & white
-
-
-
-**Press 'T' while running to cycle through themes!**
-
-
-
----
-
-
-
-### Windows: Enable Firewall Logging
-
-
-
-DEATH STAR needs Windows Firewall logging enabled to monitor real attacks:
-
-
-
-#### **From Windows Security:**
-
-
-
-1. Open **Windows Security** (search in Start menu)
-
-2. Click **Firewall & network protection**
-
-3. Click **"Advanced settings"** (blue link on left side)
-
-   - This opens "Windows Defender Firewall with Advanced Security"
-
-
-
-#### **In Advanced Security Window:**
-
-
-
-4. **Right-click** on **"Windows Defender Firewall with Advanced Security on Local Computer"**
-
-   - This is at the top of the left sidebar tree
-
-5. Select **"Properties"** from the context menu
-
-
-
-#### **In Properties Dialog:**
-
-
-
-You'll see tabs for: **Domain Profile**, **Private Profile**, **Public Profile**
-
-
-
-**For EACH of these 3 tabs, do the following:**
-
-
-
-6. Click the tab (Domain, then Private, then Public)
-
-7. Scroll down to find the **"Logging"** section (near the bottom)
-
-8. Click the **"Customize..."** button
-
-9. In the "Customize Logging Settings" window:
-
-   - Find **"Log dropped packets"**
-
-   - Change it from **"No"** to **"Yes"**
-
-   - (Optional) Set **"Log successful connections"** to "Yes" for more data
-
-10. Click **"OK"**
-
-11. **Repeat steps 6-10 for all 3 profiles** (Domain, Private, Public)
-
-12. Click **"Apply"**, then **"OK"** to close Properties
-
-
-
-#### **Quick Shortcut:**
-
-
-
-Press `Win + R`, type `wf.msc`, press Enter - opens Advanced Security directly
-
-
-
-#### **Verify Logging is Working:**
-
-
-
-After enabling, wait a few minutes then check:
-
-```cmd
-
-dir C:\Windows\System32\LogFiles\Firewall\pfirewall.log
-
-```
-
-
-
-If the file exists with size > 0 KB, logging is active!
-
-
-
-Default log location: `C:\Windows\System32\LogFiles\Firewall\pfirewall.log`
-
-
-
-### Linux: Enable Firewall Logging
-
-
-
-DEATH STAR supports both UFW and iptables on Linux. Choose the section for your firewall:
-
-
-
-#### **For UFW (Ubuntu/Debian/Linux Mint):**
-
-
-
-UFW (Uncomplicated Firewall) is the default on Ubuntu-based systems.
-
-
-
-1. **Enable UFW logging:**
-
-```bash
-
-# Enable UFW logging
-
 sudo ufw logging on
-
-
-
-# Set logging level (optional - 'low', 'medium', 'high', 'full')
-
-sudo ufw logging medium
-
+sudo ufw status verbose          # should say: Logging: on
 ```
 
+DEATH STAR reads `/var/log/ufw.log`, or `/var/log/kern.log` where there is no such file. `--log-path` names another file. It reads UFW's lines (`[UFW BLOCK]`). Lines written by a bare iptables `LOG` rule are not read in this version.
 
+<br>
 
-2. **Verify UFW is active and logging:**
+## `> keys_and_options`
 
-```bash
+| Key | What it does |
+|:--|:--|
+| `D` | Death Star in place of the globe, and back |
+| `O` | Operator mode: the feed counted and explained, in place of the globe |
+| `A` | Attack details: the newest line in full |
+| `T` | Next theme |
+| `L` | Dims the globe, and back |
+| `P` | Plus mode: the land in `+` signs only |
+| `Space` | Stops the globe, and starts it again |
+| `C` | Shows the keys along the bottom |
+| `Enter` | During the opening: skip it |
+| `Q`, `X` or `Esc` | Quit |
 
-# Check UFW status
+| Option | What it does |
+|:--|:--|
+| `--demo` | Made-up traffic: one to three new lines every two to five seconds |
+| `--demo-screenshot` | Eighteen made-up lines at once, and a made-up machine in the system panel (`operator@DEATHSTAR-PC`), so a picture of your screen gives nothing of yours away |
+| `--theme NAME` | The theme to start in: `matrix` (the default), `amber`, `nord`, `dracula`, `mono`, `rainbow`, `skittles` |
+| `--rotation SECONDS` | How long the globe takes for one turn. 50 unless you say otherwise |
+| `--log-path PATH` | The firewall log to read, if it is not where the program looks |
 
-sudo ufw status verbose
+**What the feed says**
 
+| Column | Meaning |
+|:--|:--|
+| `TIME` `SRC IP` `DST IP` `PORT` `PROTO` | When, from which address, to which of your addresses and ports, over which protocol |
+| `STATUS` | `BLOCKED`: the firewall dropped it. The feed shows dropped packets only |
+| `SVC` | What usually listens on that port. Fifteen ports have a name, among them SSH, RDP, SMB, MySQL, VNC and Telnet |
+| `CC` | The country the address is registered in, as two letters |
+| `THREAT` | The kind of network: `CLOUD` (a cloud provider), `HOSTING` (rented servers), `ISP` (a home or office line), `SAFE` (an address on your own network), `UNKNOWN` |
 
+An address that tries five different ports within a minute is marked as a scan: from then on its lines carry `SCAN` and the number of ports as their attack type, in the attack details and in the CSV file.
 
-# Should show: Logging: on (medium)
+**What is kept.** Every line of the feed is also written to `logs/attacks_YEAR-MONTH-DAY.csv` in the folder you started the program from, a new file each day, with twelve columns: time, source, destination, port, protocol, service, country, city, provider, threat level, attack type and action.
 
+<br>
+
+## `> architecture`
+
+```mermaid
+%%{init: {"theme": "dark", "themeVariables": {"primaryColor": "#1a0a0f", "primaryBorderColor": "#8A203C", "lineColor": "#ff6f8c", "clusterBkg": "#0c0407", "clusterBorder": "#52303a"}}}%%
+flowchart LR
+    subgraph IN["What comes in"]
+        FW["The firewall's log<br/>pfirewall.log, ufw.log, kern.log"]
+        DEMO["--demo<br/>made-up lines"]
+    end
+    subgraph CORE["dashboard.py"]
+        P["FirewallLogParser<br/>follows the file,<br/>keeps the dropped packets"]
+        SCAN["5 ports in 60 seconds<br/>= a scan"]
+        GEO["IPIntelligence<br/>country and network<br/>of each public address"]
+        G["Globe<br/>a map of 120 x 60 characters<br/>on a sphere"]
+        S["System panel<br/>psutil, every 2 seconds"]
+        D["Dashboard<br/>one whole screen,<br/>up to 20 times a second"]
+    end
+    subgraph OUT["What goes out"]
+        T["Your terminal"]
+        CSV["logs/attacks_DATE.csv"]
+        API["ip-api.com"]
+    end
+    FW --> P
+    DEMO --> P
+    P --> SCAN --> D
+    P --> GEO --> D
+    GEO -. "one address at a time" .-> API
+    P --> CSV
+    G --> D
+    S --> D
+    D --> T
 ```
 
-
-
-3. **Check log file location:**
-
-```bash
-
-# UFW logs to /var/log/ufw.log
-
-ls -lh /var/log/ufw.log
-
-
-
-# View recent entries
-
-sudo tail -20 /var/log/ufw.log
-
-```
-
-
-
-#### **For iptables (RHEL/CentOS/Fedora/Arch):**
-
-
-
-1. **Add logging rule to iptables:**
-
-```bash
-
-# Log dropped packets (INPUT chain)
-
-sudo iptables -I INPUT -j LOG --log-prefix "[FIREWALL DROP] " --log-level 4
-
-
-
-# Make rule persistent (Ubuntu/Debian)
-
-sudo iptables-save | sudo tee /etc/iptables/rules.v4
-
-
-
-# Make rule persistent (RHEL/CentOS)
-
-sudo service iptables save
-
-```
-
-
-
-2. **Configure rsyslog to separate firewall logs (optional but recommended):**
-
-```bash
-
-# Create rsyslog config for firewall
-
-echo ':msg, contains, "[FIREWALL DROP]" /var/log/iptables.log' | sudo tee /etc/rsyslog.d/10-iptables.conf
-
-
-
-# Restart rsyslog
-
-sudo systemctl restart rsyslog
-
-```
-
-
-
-3. **Verify logging:**
-
-```bash
-
-# Check kernel log
-
-sudo tail -f /var/log/kern.log | grep FIREWALL
-
-
-
-# Or check dedicated iptables log (if configured above)
-
-sudo tail -f /var/log/iptables.log
-
-```
-
-
-
-#### **Running DEATH STAR on Linux:**
-
-
-
-```bash
-
-# Navigate to DEATH STAR folder
-
-cd DEATH_STAR
-
-
-
-# Install dependencies
-
-pip install blessed psutil
-
-
-
-# Run with sudo to access firewall logs
-
-sudo python dashboard.py --theme matrix
-
-
-
-# Specify custom log path (if needed)
-
-sudo python dashboard.py --log-path /var/log/ufw.log
-
-
-
-# Or run in demo mode (no sudo needed)
-
-python dashboard.py --demo
-
-```
-
-
-
-#### **Linux Log Locations:**
-
-
-
-- **UFW:** `/var/log/ufw.log`
-
-- **iptables (kernel log):** `/var/log/kern.log`
-
-- **iptables (custom):** `/var/log/iptables.log` (if configured)
-
-
-
-#### **Quick Verification:**
-
-
-
-After enabling logging, generate test traffic:
-
-```bash
-
-# Try to access a blocked port (will be logged)
-
-telnet localhost 23
-
-
-
-# Check if it appears in logs
-
-sudo tail /var/log/ufw.log
-
-# or
-
-sudo tail /var/log/kern.log | grep FIREWALL
-
-```
-
-
-
-#### **Demo Mode (No Firewall Logs Needed):**
-
-
-
-Want to see DEATH STAR in action immediately? Use demo mode:
-
-```bash
-
-python dashboard.py --demo
-
-```
-
-This simulates live attack traffic without requiring firewall logs.
-
-
-
-#### **Screenshot Demo Mode (For README Photos):**
-
-
-
-Need to take screenshots for documentation? Use screenshot demo mode:
-
-```bash
-
-python dashboard.py --demo-screenshot
-
-```
-
-
-
-**What it does:**
-
-- Immediately populates feed with 17 diverse fake attacks (no waiting!)
-
-- Shows all threat levels: CLOUD (yellow), HOSTING (red), SAFE/ISP (green)
-
-- Includes port scan example (same IP hitting 6+ ports)
-
-- Displays various countries: US, CN, RU, DE, NL, FR, GB, BR
-
-- Shows different services: SSH, RDP, HTTP, MySQL, SMB, Telnet, VNC, etc.
-
-- **NEW:** Masks ALL real system stats with fake data (v1.6.4)
-
-  - Fake hostname: `DEATHSTAR-PC`
-
-  - Fake username: `operator`
-
-  - Fake IP: `192.168.1.100`
-
-  - Fake MAC: `00:1a:2b:3c:4d:5e`
-
-  - Fake hardware specs (CPU, GPU, RAM, etc.)
-
-- Perfect for taking clean screenshots without exposing ANY real data
-
-
-
-#### **Test Script (Generate Real Firewall Logs):**
-
-
-
-Want to test with real firewall log entries? Use the included test script:
-
-
-
-**Right-click `test_firewall.bat` → "Run as Administrator"**
-
-
-
-⚠️ **Requires Admin Privileges** - The script temporarily creates firewall rules
-
-
-
-**How it works:**
-
-1. Creates temporary outbound block rules via Windows Firewall
-
-2. Attempts connections to those ports (which get blocked and logged)
-
-3. Automatically cleans up all temporary rules
-
-
-
-**What it generates:**
-
-- ✅ 15 real blocked firewall log entries
-
-- ✅ Common attack ports (SSH, RDP, SMB, MySQL, VNC, MSSQL, FTP, Telnet, etc.)
-
-- ✅ Port scan pattern (5+ ports from same IP 45.76.142.23)
-
-- ✅ Both TCP and UDP protocols
-
-- ✅ Entries show in DEATH STAR within 5-10 seconds
-
-
-
-**Perfect for:**
-
-- Testing the Live Feed in real-time
-
-- Demonstrating DEATH STAR features
-
-- Verifying firewall logging is working
-
-
-
----
-
-
-
-<a id="-usage"></a>
-## `> usage`
-
-
-
-### Basic Usage
-
-
-
-```bash
-
-# Default matrix theme
-
-python dashboard.py
-
-
-
-# Demo mode with simulated attack traffic
-
-python dashboard.py --demo
-
-
-
-# Skittles candy theme with 16 random colors
-
-python dashboard.py --theme skittles
-
-
-
-# Rainbow spectrum theme
-
-python dashboard.py --theme rainbow
-
-
-
-# Custom rotation speed (default 50 seconds)
-
-python dashboard.py --rotation 60
-
-
-
-# Combine demo mode with themes
-
-python dashboard.py --demo --theme dracula
-
-
-
-# Screenshot demo mode (for taking photos)
-
-python dashboard.py --demo-screenshot --theme matrix
-
-```
-
-
-
-### Command-Line Options
-
-
-
-```
-
---theme {matrix,amber,nord,dracula,mono,rainbow,skittles}
-
-    Color theme (default: matrix)
-
-
-
---rotation SECONDS
-
-    Globe rotation period in seconds (default: 50)
-
-
-
---log-path PATH
-
-    Custom firewall log file path (auto-detected if not specified)
-
-
-
---demo
-
-    Enable demo mode with simulated attack traffic
-
-    Perfect for testing without real firewall logs
-
-
-
---demo-screenshot
-
-    Enable screenshot demo mode with immediate diverse fake data
-
-    17 pre-loaded attacks showing all features
-
-    Masks ALL system stats (hostname, IP, MAC, hardware specs)
-
-    Perfect for taking README photos without exposing real data
-
-```
-
-
-
-### Themes
-
-
-
-- **matrix** - Classic green hacker aesthetic 🟢
-
-- **amber** - Retro CRT orange 🟠
-
-- **nord** - Cool Scandinavian cyan 🔵
-
-- **dracula** - Dark with magenta accents 🟣
-
-- **mono** - Monochrome white on black ⚪
-
-- **rainbow** - 7-color fluorescent spectrum 🌈
-
-- **skittles** - 16 vibrant candy colors 🍬
-
-
-
----
-
-
-
-<a id="-dashboard-layout"></a>
-## `> dashboard_layout`
-
-
-
-```
-
-┌─────────────────────────────────────┬──────────────────────────────────────────────────┐
-
-│      Attack Globe / Death Star      │ Live Feed                                        │
-
-│                                     │                                                  │
-
-│  Rotating 3D ASCII Globe (press D)  │  TIME     SRC IP        DST IP        PORT  PROTO  STATUS   SVC      │
-
-│    OR Static Death Star Display     │  ──────────────────────────────────────────────────────────────────  │
-
-│                                     │  14:23:45 203.0.113.45  10.0.0.226    22    TCP    BLOCKED  SSH      │
-
-│     @ = Land (high density)         │  14:23:46 198.51.100.8  10.0.0.226    3389  TCP    BLOCKED  RDP      │
-
-│     # = Land (medium)               │  14:23:47 203.0.113.45  10.0.0.226    445   TCP    BLOCKED  SMB      │
-
-│     + = Land (low) / Plus mode      │  14:23:48 10.0.0.251    10.0.0.226    5353  UDP    BLOCKED  mDNS     │
-
-│     - = Ocean                       │  14:23:49 192.0.2.156   10.0.0.226    8080  TCP    BLOCKED  HTTP-AL  │
-
-│     * = Attack markers              │                                                  │
-
-│                                     ├──────────────────────────────────────────────────┤
-
-│  [D] Death Star  [T] Theme          │ Stats - MATRIX                                   │
-
-│  [L] Lighting    [P] Plus           │                                                  │
-
-│  [Space] Pause   [C] Legend         │  Squir@DESKTOP-PC                                │
-
-│                                     │  ───────────────                                 │
-
-│                                     │  System IP: 10.0.0.128                           │
-
-│                                     │  MAC Addr: 84:11:45:...                          │
-
-│                                     │  OS: Windows 10                                  │
-
-│                                     │  Architecture: AMD64                             │
-
-│                                     │  CPU: Intel i7-9700K                             │
-
-│                                     │  CPU Load: 2.7%                                  │
-
-│                                     │  GPU: RTX 3070                                   │
-
-│                                     │  RAM: 8GB / 32GB (25%)                           │
-
-│                                     │  Battery: 99% (Charging)                         │
-
-│                                     │  RUNNING | C for legend                   v1.6.2 │
-
-└─────────────────────────────────────┴──────────────────────────────────────────────────┘
-
-```
-
-
-
-### Live Feed Columns
-
-
-
-- **TIME** - Timestamp of the connection attempt (HH:MM:SS)
-
-- **SRC IP** - Source IP address attempting the connection (max 13 chars, truncated if longer)
-
-- **DST IP** - Destination IP (your machine's IP being targeted, max 13 chars)
-
-- **PORT** - Destination port being targeted
-
-- **PROTO** - Protocol (TCP, UDP, ICMP)
-
-- **STATUS** - Connection status (color-coded)
-
-  - 🔴 **BLOCKED** - Connection dropped by firewall (red)
-
-  - 🟢 **ALLOWED** - Connection permitted by firewall (green) *[future feature]*
-
-- **SVC** - Identified service (max 7 chars, e.g., SSH, RDP, NetBIOS, HTTP-AL)
-
-- **CC** - Country code (2-letter ISO code)
-
-- **THREAT** - Threat assessment (SAFE/ISP, CLOUD, HOSTING, LOCAL, UNKNOWN)
-
-  - 🟢 **SAFE/ISP** - Residential/ISP connections (green)
-
-  - 🟡 **CLOUD** - Cloud providers (AWS, Azure, GCP) - yellow
-
-  - 🔴 **HOSTING** - Hosting/VPS providers - red
-
-  - ⚪ **LOCAL** - Private network IPs
-
-  - ⚪ **UNKNOWN** - Unclassified
-
-
-
-### Attack Details Panel
-
-
-
-Press **A** to toggle detailed information about the most recent attack:
-
-
-
-```
-
-┌─ Attack Details ─────────────────────────┐
-
-│ IP Address: 203.0.113.45                 │
-
-│ Location: Beijing, China (CN)            │
-
-│ ISP/Org: China Telecom                   │
-
-│                                          │
-
-│ Target Port: 22 (SSH)                    │
-
-│ Protocol: TCP                            │
-
-│ Timestamp: 2025-10-05 14:23:45          │
-
-│                                          │
-
-│ Threat Level: HOSTING                    │
-
-│ Attack Type: PROBE                       │
-
-│ Attempts: 3                              │
-
-│                                          │
-
-└──────────────────────────────────────────┘
-
-         Press [A] to close
-
-```
-
-
-
----
-
-
-
-<a id="-technical-implementation"></a>
-## `> technical_implementation`
-
-
-
-### Globe Rendering
-
-- **blessed library** - Smooth terminal control (like Go's tcell)
-
-- **ANSI RGB escape codes** - Direct color codes `\033[38;2;R;G;Bm` for true color
-
-- **VT100 terminal mode** - Windows console mode 7 for ANSI support
-
-- **3D projection** - Equirectangular to sphere mapping
-
-- **120x60 Earth bitmap** - Character map for land/ocean data
-
-- **Double buffering** - Build entire frame before single write
-
-
-
-### Lighting System
-
-- **Lambertian shading** - Physically-based diffuse lighting
-
-- **Light follow mode** - Sun rotates opposite to globe at 23.5° tilt
-
-- **Minimum ambient** - 0.2 ambient light prevents pure black shadows
-
-- **Surface normals** - 3D vector math for proper shading
-
-
-
-### Color System
-
-- **Direct RGB values** - Matching Go implementation exactly
-
-- **Skittles hashing** - Prime number multipliers for pseudo-random distribution
-
-- **16-bit color index** - Values 1-16 for skittles, 0-6 for rainbow
-
-
-
-### System Info & Performance
-
-- **psutil** - Cross-platform system/hardware info
-
-- **subprocess + wmic** - Windows GPU detection
-
-- **platform module** - OS and CPU info
-
-- **Neofetch-inspired** - Clean stats display matching neofetch output
-
-- **Background caching** - System info updated every 2 seconds in separate thread
-
-- **Lightning-fast controls** - Instant theme switching and interaction response
-
-
-
----
-
-
-
-<a id="-what-data-is-monitored"></a>
-## `> what_data_is_monitored`
-
-
-
-DEATH STAR monitors **dropped/blocked connections** from your firewall:
-
-
-
-### Windows Firewall
-
-- Parses: `C:\Windows\System32\LogFiles\Firewall\pfirewall.log`
-
-- Shows: Blocked incoming connection attempts
-
-
-
-### Linux Firewalls
-
-- **UFW**: `/var/log/ufw.log`
-
-- **iptables**: `/var/log/iptables.log` or `/var/log/kern.log`
-
-
-
-**What you see:**
-
-- Source IP addresses trying to connect
-
-- Destination ports they're targeting (SSH, RDP, HTTP, etc.)
-
-- Geographic origin (country, city)
-
-- Connection protocol (TCP, UDP, ICMP)
-
-- Live feed with username and password attempts
-
-
-
----
-
-
-
-<a id="-privacy--security"></a>
-## `> privacy__security`
-
-
-
-- **No data leaves your computer** - Everything runs locally
-
-- **Read-only** - Only reads firewall logs, never modifies anything
-
-- **No telemetry** - No tracking, analytics, or phone-home
-
-
-
----
-
-
-
-<a id="-dependencies"></a>
-## `> dependencies`
-
-
-
-### Runtime Dependencies
-
-```
-
-blessed      - Terminal control and formatting
-
-psutil       - System and hardware information
-
-platform     - OS detection
-
-subprocess   - GPU detection (Windows)
-
-```
-
-
-
-Install with:
-
-```bash
-
-pip install -r requirements.txt
-
-```
-
-
-
-### Build Dependencies (for creating EXE)
-
-```
-
-pyinstaller  - Convert Python script to executable
-
-```
-
-
-
-Install with:
-
-```bash
-
-pip install -r requirements-build.txt
-
-```
-
-
-
----
-
-
-
-<a id="-credits"></a>
-## `> credits`
-
-
-
-- **ringmast4r** - Creator and maintainer
-
-- **SecKC-MHN-Globe** - Original Go implementation for globe rendering algorithms
-
-- **dylanaraps/neofetch** - System info display inspiration
-
-- **blessed library** - Beautiful terminal control for Python
-
-- **psutil** - Cross-platform system information
-
-
-
----
-
-
-
-<a id="-license"></a>
-## `> license`
-
-
-
-BSD 2-Clause License - Copyright (c) 2025, ringmast4r
-
-
-
-See [LICENSE](LICENSE) file for full text.
-
-
-
----
-
-
-
-<a id="-contributing"></a>
-## `> contributing`
-
-
-
-Contributions welcome! Feel free to:
-
-
-
-- Report bugs
-
-- Suggest features
-
-- Submit pull requests
-
-- Share your custom themes
-
-
-
----
-
-
-
-<a id="-faq-frequently-asked-questions"></a>
-## `> faq_frequently_asked_questions`
-
-
-
-### Q: Does DEATH STAR log or save attack data?
-
-**A:** YES! (As of v1.6.0) DEATH STAR automatically saves all attack data to CSV files.
-
-
-
-- **Reads from:** Windows Firewall logs (`C:\Windows\System32\LogFiles\Firewall\pfirewall.log`)
-
-- **Saves to:** `logs/` directory in CSV format
-
-- **File naming:** `attacks_YYYY-MM-DD.csv` (one file per day)
-
-- **Auto-rotation:** New file created automatically each day at midnight
-
-- **Privacy:** All data stays on your computer - nothing is uploaded
-
-
-
-**CSV includes 12 columns:**
-
-- Timestamp, Source IP, Dest IP, Port, Protocol, Service
-
-- Country, City, ISP, Threat Level, Attack Type, Action
-
-
-
-**Example:** `logs/attacks_2025-10-05.csv`
-
-
-
-Open in Excel, Google Sheets, or import into your favorite database for analysis!
-
-
-
-### Q: Why does the exe show "Unknown Publisher"?
-
-**A:** This is normal and safe - DEATH STAR uses a self-signed certificate.
-
-
-
-When you run DEATH_STAR.exe, Windows shows a UAC prompt that says "Unknown Publisher." This happens because:
-
-
-
-- The exe is signed with a self-signed certificate (not from a commercial Certificate Authority)
-
-- Windows only recognizes certificates from trusted CAs like Verisign, DigiCert, etc.
-
-- Self-signed certificates are perfectly safe for personal use, but Windows can't verify the publisher
-
-
-
-**Is it safe?**
-
-Yes! This is standard for open-source software. You can verify the exe is legitimate by:
-
-- Downloading only from the official GitHub repository
-
-- Checking the file hash matches the release
-
-- Building from source yourself if you prefer
-
-
-
-**Note:** You can click "Yes" on the UAC prompt to run the software. The "Unknown Publisher" warning is cosmetic and doesn't affect functionality.
-
-
-
-### Q: I pressed '1' to continue without firewall logs and it crashed. Why?
-
-**A:** This was a bug in v1.5.0, **fixed in v1.5.1**.
-
-
-
-- **Old behavior (v1.5.0):** Pressing '1' tried to run without data → crash
-
-- **New behavior (v1.5.1):** Pressing '1' automatically enables demo mode → works fine
-
-
-
-Update to v1.5.1 or later to fix this issue.
-
-
-
-### Q: The test_firewall.bat script doesn't generate logs. Why?
-
-**A:** Windows Firewall might not be logging outbound blocked connections.
-
-
-
-**Check these settings:**
-
-1. Open `wf.msc` (Win+R → type `wf.msc` → Enter)
-
-2. Right-click "Windows Defender Firewall with Advanced Security"
-
-3. Select "Properties"
-
-4. For **each profile** (Domain, Private, Public):
-
-   - Click the profile tab
-
-   - Find "Logging" section → Click "Customize..."
-
-   - Set "Log dropped packets" to **YES**
-
-   - Click OK
-
-5. Click Apply → OK
-
-
-
-**Note:** By default, Windows Firewall allows outbound connections, so the test script creates temporary block rules to generate log entries.
-
-
-
-### Q: Why is firewall logging "inactive" even though my firewall is on?
-
-**A:** DEATH STAR checks for recent log entries (within last 5 minutes).
-
-
-
-- If your firewall is on but hasn't blocked anything recently → shows "inactive"
-
-- This is normal if you have no current attack traffic
-
-- Run `test_firewall.bat` as admin to generate test entries
-
-- Or use `--demo` mode to see simulated traffic
-
-
-
-### Q: Why do firewall log entries take 30-60 seconds to appear?
-
-**A:** This is normal Windows Firewall behavior - NOT a DEATH STAR bug.
-
-
-
-**What's happening:**
-
-- Windows Firewall batches log writes for performance (30-60 second intervals)
-
-- Test script creates entries immediately, but Windows delays writing them to the log file
-
-- DEATH STAR detects and displays entries within 10-20ms once Windows writes them
-
-
-
-**How to test properly:**
-
-1. Start DEATH_STAR.exe (keep it running)
-
-2. Run test_firewall.bat as admin in another terminal
-
-3. **Wait 30-60 seconds** - entries will appear all at once
-
-4. Real attacks show up normally (ongoing traffic triggers more frequent writes)
-
-
-
-**This is a Windows limitation** - log batching is hardcoded and cannot be disabled.
-
-
-
----
-
-
-
-<a id="-roadmap"></a>
-## `> roadmap`
-
-
-
-- [x] Smooth 3D globe rendering
-
-- [x] Exact Go implementation lighting
-
-- [x] Rainbow and Skittles themes
-
-- [x] Neofetch-style system info
-
-- [x] Export attack data to CSV (v1.6.0)
-
-- [ ] Live packet capture mode
-
-- [ ] JSON export for integration
-
-- [ ] Web dashboard interface
-
-- [ ] Alert notifications for high-volume attacks
-
-- [ ] Historical attack playback from logs
-
-
-
----
-
-
-
-Built with ❤️ by ringmast4r | *Stay safe out there!* 🛡️
-
----
-
-<div align="center">
-
-<img width="100%" alt="DEATH STAR footer" src="https://capsule-render.vercel.app/api?type=waving&color=0:8A203C,100:000000&height=120&section=footer&text=RINGMAST4R%20%2F%2F%20VISUALIZATION&fontSize=18&fontColor=ffffff&fontAlignY=65"/>
-
-</div>
+1. **The log is followed, not loaded.** `FirewallLogParser` opens the firewall's log, goes to its end and looks for new lines a hundred times a second. Only dropped packets go on. The newest twenty are kept in memory.
+2. **Each address is looked up once an hour at most.** `IPIntelligence` asks ip-api.com for the country, city and provider of a public address and keeps the answer for an hour. Addresses it knows as private (those that begin `10.`, `192.168.`, `172.16.`, `127.`, `fe80:`, `fc00:`, `fd00:` or `::1`) are not sent anywhere. From the provider's name it guesses the kind of network.
+3. **A scan is five ports.** For each address the program remembers which ports it tried in the last 60 seconds. At five different ones the address counts as scanning.
+4. **The globe is arithmetic.** For every character cell inside the circle, the program works out which point of the sphere faces you there, looks that point up in a map of 120 by 60 characters, and picks one of nine characters by how much land is around it: `@ # % o = + - .` and `` ` ``. The method follows the Go program [SecKC-MHN-Globe](https://github.com/n0xa/SecKC-MHN-Globe).
+5. **One write for each picture.** The whole screen is put together as one text with 24-bit colour codes and written at once, up to twenty times a second, so nothing flickers. Keys are read in a thread of their own, the system panel in another.
+
+<br>
+
+## `> tech_stack --full`
+
+| Layer | What | Version here | What it does |
+|:--|:--|:--|:--|
+| Language | [Python](https://www.python.org/) | run here on 3.13.17, Windows 10 | The whole program is [`dashboard.py`](dashboard.py), 2,533 lines |
+| Terminal | [blessed](https://github.com/jquast/blessed) | 1.20.0 or newer; 1.53.0 here | Size of the window, cursor moves, full-screen mode, keys |
+| System | [psutil](https://github.com/giampaolo/psutil) | 5.9.0 or newer; 7.2.2 here | Processor, memory, disk, network cards, battery, uptime |
+| Colour | ANSI 24-bit colour codes | | Written by the program itself. On Windows it switches the console to read them |
+| Lookup | [ip-api.com](https://ip-api.com/), over HTTP, with Python's `urllib` | its free service, no key | Country, city and provider of an address |
+| Log | Python's `csv` | | One file a day in `logs/` |
+| Windows program | [PyInstaller](https://pyinstaller.org/) | | [`DEATH_STAR.exe`](DEATH_STAR.exe): the script and Python in one file, with [`version_info.txt`](version_info.txt) as its version sheet |
+| Pictures | [three.js](https://threejs.org/) r180, [Playwright](https://playwright.dev/python/) 1.60, Pillow 13, NumPy 2.4, [pywinpty](https://github.com/andfoy/pywinpty) 3.1.2, [pyte](https://github.com/selectel/pyte) 0.8.2 | Python 3.13 | [`tools/readme/`](tools/readme): the moving picture, the film and the tiles, all drawn offline from the program's own map and from one recorded run |
+
+**Files worth opening**
+
+| File | What is in it |
+|:--|:--|
+| [`dashboard.py`](dashboard.py) | Everything: the log readers, the lookup, the globe, the panels, the keys |
+| [`test_firewall.bat`](test_firewall.bat) | Makes real blocked connections on Windows, to have something to look at |
+| [`requirements.txt`](requirements.txt) | The two libraries |
+| [`tools/readme/record_dashboard.py`](tools/readme/record_dashboard.py) | Runs the program in a pseudo-console with the network closed, presses the keys of a tour and keeps what the terminal showed |
+| [`tools/readme/hero.js`](tools/readme/hero.js) | The moving picture at the top: its globe is built from the map in `dashboard.py` |
+
+**How it is checked.** There are no automatic tests. The film above is the check we ran: `--demo-screenshot`, the keys A, O, D, T, L, P, C and Q, and all seven themes, on Windows 10 with Python 3.13. The readers for real firewall logs, `--demo` and the other keys were read, not run, for this page. The pictures are made with `record_dashboard.py`, then `capture_demo.py`, `capture_tiles.py` and `render_hero.py` in `tools/readme/`.
+
+<br>
+
+## `> good_to_know`
+
+- **One thing leaves your computer.** To name a country and a provider, the program sends each public address it sees in the log to ip-api.com, over plain HTTP. That service then knows your address and the addresses that knocked on it. The demo modes do this too, with their made-up addresses. Nothing else is sent, and there is no option yet to turn the lookup off: cut the program off from the network and the feed shows `??` and `UNKNOWN` instead.
+- **The four stars on the globe are fixed.** They mark New York, London, Tokyo and Sydney. The program does not yet put the places of the addresses it sees on the globe: where a packet came from is in the feed.
+- **Two numbers in operator mode stay at 0.** In version 1.6.4 the table “Threat level breakdown” and the count of scan attempts look for names the feed does not use, so they read 0 whatever happens. The lists of sources and ports and the analysis under them are right.
+- **It only reads.** It opens the firewall's log for reading and changes no rule and no setting. Use it on machines that are yours or that you are allowed to watch.
+- **The Windows program is not signed.** `DEATH_STAR.exe` asks for administrator rights and Windows will name no publisher. If that is not for you, run `dashboard.py`: it is the same code, and you can read it first.
+- **A terminal with 24-bit colour and room.** The feed needs about 230 characters across to show all its columns; in a narrower window they are cut off on the right.
+- **Licences.** The program is under the [BSD 2-Clause licence](LICENSE). The pictures are not: see [`docs/media/LICENSE.txt`](docs/media/LICENSE.txt).
+- **The name.** “Death Star” belongs to Lucasfilm. This is a hobby project that borrows the word, and has nothing to do with them.
+
+<br>
+
+## `> related_projects`
+
+| | |
+|:--|:--|
+| [**SecKC-MHN-Globe**](https://github.com/n0xa/SecKC-MHN-Globe) | The Go program whose way of drawing a globe in characters this one follows |
+| [**neofetch**](https://github.com/dylanaraps/neofetch) | Where the idea for the system panel comes from |
+| [**FLOCK**](https://github.com/Ringmast4r/FLOCK) | Another map of who is watching: licence plate cameras and the agencies that share them |
+| [**OUI-Master-Database**](https://github.com/Ringmast4r/OUI-Master-Database) | Which maker a network card's address belongs to |
+
+<p align="center"><img src="docs/media/foot.webp" width="100%" alt="DEATH STAR · Ringmast4r · firewall log in, globe out"></p>

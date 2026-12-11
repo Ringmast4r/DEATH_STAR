@@ -1,0 +1,8 @@
+The drawings in this folder are not under the BSD licence of this repository.
+
+hero.html, hero.js, type.html, tiles.html, demo.html and term.js draw the top hat, the globe of characters, the tiles and the
+terminal of the film. They belong to Ringmast4r: you may read them and learn from them, but please don't use the drawings for
+anything else.
+
+The Python scripts here are under the BSD 2-Clause licence, like the rest of the repository. three.js and the typefaces in
+vendor/ come with their own licences, which are next to them.

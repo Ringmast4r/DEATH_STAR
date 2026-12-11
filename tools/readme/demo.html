@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>DEATH STAR: one run of the program, played back</title>
+<!-- capture_demo.py films this page. It plays screen-run.json, the recording of one real run of dashboard.py (record_dashboard.py):
+     show(k) draws the terminal as it was at picture k. Nothing is typed here by hand. -->
+<style>
+  @font-face { font-family: 'DM Mono'; font-weight: 400; src: url(vendor/fonts/DMMono-Regular.ttf); }
+  @font-face { font-family: 'DM Mono'; font-weight: 500; src: url(vendor/fonts/DMMono-Medium.ttf); }
+  html, body { margin: 0; background: #0a0406; }
+  .frame { position: relative; width: 1480px; height: 880px; overflow: hidden;
+    background: radial-gradient(1100px 480px at 50% 106%, rgba(255,79,116,.30), transparent 70%), linear-gradient(180deg, #0a0406 0%, #1a070d 70%, #0c0407 100%); }
+  .win { position: absolute; left: 26px; right: 26px; top: 24px; bottom: 26px; border-radius: 14px; overflow: hidden; background: #0c0c0c;
+    box-shadow: 0 0 0 1.5px rgba(255,130,155,.40), 0 30px 60px -20px #000, 0 0 110px -20px rgba(255,79,116,.60); }
+  .bar { height: 36px; display: flex; align-items: center; gap: 8px; padding: 0 14px; background: linear-gradient(180deg, #2a1218, #1a0a0f); border-bottom: 1px solid rgba(255,130,155,.22); }
+  .bar i { width: 11px; height: 11px; border-radius: 50%; background: #52303a; flex: none; }
+  .bar i:first-child { background: #ff4f74; box-shadow: 0 0 8px #ff4f74; }
+  .bar span { margin-left: 10px; font: 500 13px/1 'DM Mono', monospace; color: #e6b4bf; }
+  .bar b { margin-left: 18px; font: 500 13px/1 'DM Mono', monospace; color: #fff; background: rgba(255,79,116,.22); border: 1px solid rgba(255,130,155,.6); border-radius: 6px; padding: 5px 9px; visibility: hidden; }
+  .bar em { margin-left: auto; font: 500 13px/1 'DM Mono', monospace; font-style: normal; color: #a37480; }
+  canvas { position: absolute; left: 6px; top: 43px; }
+</style>
+</head>
+<body>
+<div class="frame"><div class="win">
+  <div class="bar"><i></i><i></i><i></i><span id="command"></span><b id="key"></b><em id="clock"></em></div>
+  <canvas id="screen" width="2832" height="1560" style="width: 1416px; height: 780px"></canvas>
+</div></div>
+<script type="module">
+  import { run, screenAt, draw } from './term.js';
+  await Promise.all([document.fonts.load('400 10px "DM Mono"'), document.fonts.load('500 13px "DM Mono"')]);
+  const ctx = document.getElementById('screen').getContext('2d'), key = document.getElementById('key'), clock = document.getElementById('clock');
+  ctx.scale(2, 2);
+  document.getElementById('command').textContent = run.command;
+  // the film starts when the first thing is on the screen and stops just before the key that ends the program
+  window.first = run.frames.findIndex(f => Object.values(f[1]).some(row => row.length));
+  window.last = run.marks.end;
+  window.step = run.step;
+  const names = { ' ': 'Space', a: 'A  attack details', o: 'O  operator mode', d: 'D  Death Star', t: 'T  next theme', l: 'L  lighting', p: 'P  plus mode', c: 'C  legend' };
+  window.show = k => {
+    ctx.clearRect(0, 0, 1416, 780);
+    draw(ctx, screenAt(k), { cw: 6, ch: 13 });
+    const t = run.frames[k][0], pressed = (run.keys || []).filter(([at]) => at <= t && t - at < 1.2).pop();
+    key.style.visibility = pressed ? 'visible' : 'hidden';
+    if (pressed) key.textContent = 'key: ' + (names[pressed[1]] || pressed[1].toUpperCase());
+    clock.textContent = (t - run.frames[window.first][0]).toFixed(1) + ' s';
+  };
+  window.show(window.first);
+  document.body.dataset.ready = '1';
+</script>
+</body>
+</html>

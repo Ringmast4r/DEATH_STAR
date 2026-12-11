@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>DEATH STAR: the README tiles</title>
+<!-- One tile for each thing the program does, and the strip at the foot. capture_tiles.py photographs them at 2x on a
+     transparent page. Nothing in the windows is typed here by hand: every window shows a part of the terminal at one moment
+     of screen-run.json, the recording of one real run of dashboard.py (record_dashboard.py). A window names its moment
+     (data-at), where the part starts (data-x, data-y, in characters), how large it is (data-cols, data-lines) and how
+     large a character is drawn (data-cw, data-ch, in pixels). -->
+<style>
+  @font-face { font-family: 'Cinzel Decorative'; font-weight: 700; src: url(vendor/fonts/CinzelDecorative-Bold.ttf); }
+  @font-face { font-family: 'DM Mono'; font-weight: 400; src: url(vendor/fonts/DMMono-Regular.ttf); }
+  @font-face { font-family: 'DM Mono'; font-weight: 500; src: url(vendor/fonts/DMMono-Medium.ttf); }
+  :root { --accent: #8A203C; --hot: #ff6f8c; --ink: #faeef1; --soft: #d6b9c0; }
+  * { box-sizing: border-box; }
+  body { margin: 0; padding: 20px; width: 1240px; background: #000; color: var(--ink); font: 400 16px/1.6 'DM Mono', monospace; display: grid; gap: 24px; }
+  .tile { position: relative; width: 1200px; height: 400px; overflow: hidden; border-radius: 26px; border: 1.5px solid rgba(255,111,140,.34);
+    background: radial-gradient(620px 300px at var(--gx, 70%) 74%, rgba(190,44,82,.42), transparent 72%), linear-gradient(180deg, #0a0406 0%, #190810 62%, #0c0407 100%); }
+  .tile > canvas, .foot > canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .text { position: absolute; left: 50px; top: 0; bottom: 0; width: 478px; display: flex; flex-direction: column; justify-content: center; z-index: 3; }
+  .flip .text { left: auto; right: 44px; }
+  .no { font-weight: 500; font-size: 14px; line-height: 1; letter-spacing: .20em; color: var(--hot); }
+  .no b { font-weight: 500; color: var(--soft); padding: 0 .15em; }
+  h3 { margin: 16px 0 14px; font: 700 35px/1.10 'Cinzel Decorative', serif; letter-spacing: .01em; color: #fff; text-shadow: 0 0 26px rgba(236,60,100,.75), 0 2px 0 rgba(0,0,0,.5); }
+  p { margin: 0; color: var(--soft); font-size: 15.5px; line-height: 1.58; letter-spacing: -.012em; }
+  p code { font: inherit; color: #ffd9e1; white-space: nowrap; }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
+  .chips span { font-weight: 500; font-size: 13px; line-height: 1; padding: 8px 11px; border-radius: 7px; color: #ffd9e1; background: rgba(255,79,116,.13); border: 1px solid rgba(255,111,140,.62); white-space: nowrap; }
+  .stage { position: absolute; right: 22px; top: 0; bottom: 0; width: 640px; perspective: 1500px; perspective-origin: 50% 45%; z-index: 2; }
+  .flip .stage { right: auto; left: 22px; }
+  .win { position: absolute; border-radius: 12px; overflow: hidden; background: #0c0c0c; transform: rotateX(4deg) rotateY(-11deg);
+    box-shadow: 0 0 0 1.5px rgba(255,140,165,.40), 0 44px 50px -22px #000, 0 0 90px -14px rgba(255,79,116,.72); }
+  .flip .win { transform: rotateX(4deg) rotateY(11deg); }
+  .bar { height: 28px; display: flex; align-items: center; gap: 7px; padding: 0 12px; background: linear-gradient(180deg, #2a1218, #1a0a0f); border-bottom: 1px solid rgba(255,140,165,.22); }
+  .bar i { width: 9px; height: 9px; border-radius: 50%; background: #52303a; flex: none; }
+  .bar i:first-child { background: #ff4f74; box-shadow: 0 0 7px #ff4f74; }
+  .bar span { margin-left: 8px; font-weight: 500; font-size: 11.5px; line-height: 1; color: #e6b4bf; white-space: nowrap; }
+  .shot { display: block; padding: 8px 10px 10px; line-height: 0; }
+  .shot canvas { display: block; }
+  .grid { display: grid; grid-template-columns: repeat(4, auto); gap: 4px 6px; padding: 8px 10px 9px; justify-content: space-between; }
+  .grid figure { margin: 0; line-height: 0; }
+  .grid figcaption { font-weight: 500; font-size: 10.5px; line-height: 15px; letter-spacing: .08em; text-transform: uppercase; color: #e6b4bf; text-align: center; }
+  .win::after { content: ""; position: absolute; inset: 0; background: linear-gradient(120deg, rgba(255,255,255,.08), transparent 32%); pointer-events: none; }
+  .foot { position: relative; width: 1200px; height: 190px; overflow: hidden; border-radius: 26px; border: 1.5px solid rgba(255,111,140,.34);
+    background: radial-gradient(520px 170px at 22% 82%, rgba(190,44,82,.50), transparent 72%), linear-gradient(180deg, #0a0406 0%, #190810 70%, #0c0407 100%); }
+  .foot img { position: absolute; left: 132px; top: 9px; height: 172px; z-index: 2; }
+  .foot div { position: absolute; left: 470px; right: 40px; top: 0; bottom: 0; z-index: 2; display: flex; flex-direction: column; justify-content: center; }
+  .foot strong { font: 700 34px/1 'Cinzel Decorative', serif; letter-spacing: .08em; color: #fff; text-shadow: 0 0 24px rgba(236,60,100,.85); white-space: nowrap; }
+  .foot strong em { font-style: normal; color: var(--hot); padding: 0 .14em; }
+  .foot small { margin-top: 17px; font-weight: 500; font-size: 13px; line-height: 1; letter-spacing: .15em; text-transform: uppercase; color: var(--soft); white-space: nowrap; }
+  .foot small em { font-style: normal; color: var(--hot); padding: 0 .35em; }
+</style>
+</head>
+<body>
+
+<section class="tile" id="tile-globe">
+  <div class="text">
+    <div class="no">01 <b>//</b> globe</div>
+    <h3>A globe made of characters</h3>
+    <p>The land is a map of 120 by 60 characters inside the program. Up to twenty times a second it works out which part faces you and picks a character for every cell: the more land, the heavier the character.</p>
+    <div class="chips"><span>@ # % o = + - . `</span><span>one turn in 50 s</span><span>--rotation</span></div>
+  </div>
+  <div class="stage">
+    <div class="win" style="left: 10px; top: 20px"><div class="bar"><i></i><i></i><i></i><span>Attack Globe</span></div>
+      <div class="shot" data-at="globe" data-x="28" data-y="5" data-cols="100" data-lines="52" data-cw="2.9" data-ch="6.1"></div></div>
+    <div class="win" style="left: 322px; top: 66px"><div class="bar"><i></i><i></i><i></i><span>the same, close up</span></div>
+      <div class="shot" data-at="globe" data-x="88" data-y="10" data-cols="30" data-lines="13" data-cw="9.6" data-ch="20"></div></div>
+  </div>
+</section>
+
+<section class="tile flip" id="tile-live-feed">
+  <div class="text">
+    <div class="no">02 <b>//</b> live_feed</div>
+    <h3>Every block, as it lands</h3>
+    <p>The program follows the firewall's log and adds a line for every packet the firewall dropped: when, from which address, to which port, and what usually listens there. Country and kind of network come from a lookup at ip-api.com.</p>
+    <div class="chips"><span>Windows Firewall + UFW</span><span>15 ports named</span><span>also kept as CSV</span></div>
+  </div>
+  <div class="stage">
+    <div class="win" style="left: 12px; top: 54px"><div class="bar"><i></i><i></i><i></i><span>Live Feed</span></div>
+      <div class="shot" data-at="globe" data-x="155" data-y="0" data-cols="81" data-lines="15" data-cw="7.3" data-ch="16"></div></div>
+  </div>
+</section>
+
+<section class="tile" id="tile-attack-details">
+  <div class="text">
+    <div class="no">03 <b>//</b> attack_details</div>
+    <h3>A opens the newest one</h3>
+    <p>One key lays the latest line out in full: where the address is, whose network it sits on, the port and the service behind it, and how often that address has come by.</p>
+    <div class="chips"><span>key A</span><span>place + provider</span><span>attempts counted</span></div>
+  </div>
+  <div class="stage">
+    <div class="win" style="left: 24px; top: 26px"><div class="bar"><i></i><i></i><i></i><span>Live Feed, after A</span></div>
+      <div class="shot" data-at="details" data-x="157" data-y="2" data-cols="50" data-lines="15" data-cw="11.5" data-ch="20"></div></div>
+  </div>
+</section>
+
+<section class="tile flip" id="tile-operator-mode">
+  <div class="text">
+    <div class="no">04 <b>//</b> operator_mode</div>
+    <h3>O says what you are looking at</h3>
+    <p>Operator mode puts a reading of the feed where the globe was: the busiest sources and ports, and for the most active one, what kind of address it is, what the port is for and whether to worry.</p>
+    <div class="chips"><span>key O</span><span>top 5 sources + ports</span><span>a verdict in plain words</span></div>
+  </div>
+  <div class="stage">
+    <div class="win" style="left: 60px; top: 18px"><div class="bar"><i></i><i></i><i></i><span>Operator Mode, the lower half</span></div>
+      <div class="shot" data-at="operator" data-x="46" data-y="37" data-cols="62" data-lines="22" data-cw="7.9" data-ch="14.4"></div></div>
+  </div>
+</section>
+
+<section class="tile" id="tile-death-star">
+  <div class="text">
+    <div class="no">05 <b>//</b> death_star</div>
+    <h3>D for Death Star</h3>
+    <p>One key swaps the globe for the station the program is named after, shaded with the same characters, in whichever theme is on. Press it again and the Earth is back.</p>
+    <div class="chips"><span>key D</span><span>same characters</span><span>every theme</span></div>
+  </div>
+  <div class="stage">
+    <div class="win" style="left: 4px; top: 20px"><div class="bar"><i></i><i></i><i></i><span>Death Star</span></div>
+      <div class="shot" data-at="deathstar" data-x="20" data-y="1" data-cols="114" data-lines="58" data-cw="2.75" data-ch="5.5"></div></div>
+    <div class="win" style="left: 340px; top: 96px"><div class="bar"><i></i><i></i><i></i><span>the same, close up</span></div>
+      <div class="shot" data-at="deathstar" data-x="84" data-y="9" data-cols="29" data-lines="11" data-cw="9.6" data-ch="20"></div></div>
+  </div>
+</section>
+
+<section class="tile flip" id="tile-themes">
+  <div class="text">
+    <div class="no">06 <b>//</b> themes</div>
+    <h3>Seven themes, one key</h3>
+    <p>T steps through them while it runs: Matrix, Amber, Nord, Dracula, Mono, Rainbow and Skittles. The eighth picture is not a theme: L dims the globe. <code>--theme</code> picks the one to start in.</p>
+    <div class="chips"><span>key T</span><span>--theme</span><span>L dims, P draws in plus signs</span></div>
+  </div>
+  <div class="stage">
+    <div class="win" style="left: 14px; top: 14px"><div class="bar"><i></i><i></i><i></i><span>the globe in each theme, from one run</span></div>
+      <div class="grid">
+        <figure><div data-at="globe" data-x="28" data-y="5" data-cols="100" data-lines="52" data-cw="1.36" data-ch="2.78"></div><figcaption>Matrix</figcaption></figure>
+        <figure><div data-at="amber" data-x="28" data-y="5" data-cols="100" data-lines="52" data-cw="1.36" data-ch="2.78"></div><figcaption>Amber</figcaption></figure>
+        <figure><div data-at="nord" data-x="28" data-y="5" data-cols="100" data-lines="52" data-cw="1.36" data-ch="2.78"></div><figcaption>Nord</figcaption></figure>
+        <figure><div data-at="dracula" data-x="28" data-y="5" data-cols="100" data-lines="52" data-cw="1.36" data-ch="2.78"></div><figcaption>Dracula</figcaption></figure>
+        <figure><div data-at="mono" data-x="28" data-y="5" data-cols="100" data-lines="52" data-cw="1.36" data-ch="2.78"></div><figcaption>Mono</figcaption></figure>
+        <figure><div data-at="rainbow" data-x="28" data-y="5" data-cols="100" data-lines="52" data-cw="1.36" data-ch="2.78"></div><figcaption>Rainbow</figcaption></figure>
+        <figure><div data-at="skittles" data-x="28" data-y="5" data-cols="100" data-lines="52" data-cw="1.36" data-ch="2.78"></div><figcaption>Skittles</figcaption></figure>
+        <figure><div data-at="lighting" data-x="28" data-y="5" data-cols="100" data-lines="52" data-cw="1.36" data-ch="2.78"></div><figcaption>L: dimmed</figcaption></figure>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="tile" id="tile-stats">
+  <div class="text">
+    <div class="no">07 <b>//</b> stats</div>
+    <h3>The machine it guards</h3>
+    <p>Under the feed, in the manner of neofetch: address, system, hardware, load, memory, disk and uptime, read again every two seconds. The window shows the made-up machine of <code>--demo-screenshot</code>, not ours.</p>
+    <div class="chips"><span>psutil</span><span>every 2 s</span><span>--demo-screenshot hides yours</span></div>
+  </div>
+  <div class="stage">
+    <div class="win" style="left: 40px; top: 22px"><div class="bar"><i></i><i></i><i></i><span>Stats</span></div>
+      <div class="shot" data-at="globe" data-x="155" data-y="29" data-cols="64" data-lines="22" data-cw="7.9" data-ch="14.4"></div></div>
+  </div>
+</section>
+
+<section class="foot" id="foot">
+  <img id="cut" alt="">
+  <div><strong>Death<em>·</em>Star</strong><small>Ringmast4r<em>·</em>firewall log in<em>·</em>globe out</small></div>
+</section>
+
+<script type="module">
+  import { screenAt, mark, canvasOf } from './term.js';
+  await Promise.all(['700 35px "Cinzel Decorative"', '400 11px "DM Mono"', '500 13px "DM Mono"'].map(f => document.fonts.load(f)));
+
+  // the picture behind every tile: the lines of a globe, and sparks in the air
+  const rand = a => () => { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
+  document.querySelectorAll('.tile, .foot').forEach((tile, k) => {
+    const foot = tile.className === 'foot', W = 1200, H = tile.offsetHeight, c = document.createElement('canvas'), x = c.getContext('2d'), r = rand(90 + k * 7);
+    const gx = foot ? 0.22 : tile.classList.contains('flip') ? 0.30 : 0.70;
+    tile.style.setProperty('--gx', gx * 100 + '%');
+    c.width = W * 2; c.height = H * 2; x.scale(2, 2); tile.prepend(c);
+    const R = foot ? 210 : 330, cy = H * (foot ? 1.05 : 0.92);
+    x.lineWidth = 1.2;
+    for (let i = 0; i < 7; i++) {                                   // meridians
+      x.beginPath(); x.ellipse(W * gx, cy, R * Math.abs(Math.cos(i / 7 * Math.PI)) + 0.5, R, 0, 0, Math.PI * 2);
+      x.strokeStyle = `rgba(255,111,140,${0.05 + 0.12 * (i % 2)})`; x.stroke();
+    }
+    for (let i = 1; i < 6; i++) {                                   // parallels
+      const y = Math.cos(i / 6 * Math.PI) * R, w = Math.sqrt(R * R - y * y);
+      x.beginPath(); x.ellipse(W * gx, cy + y, w, w * 0.16, 0, 0, Math.PI * 2);
+      x.strokeStyle = 'rgba(255,111,140,.13)'; x.stroke();
+    }
+    for (let i = 0; i < (foot ? 50 : 90); i++) {
+      const px = W * (gx + (r() + r() - 1) * 0.62), py = H * (0.05 + 0.92 * r()), s = 0.6 + 2.2 * r() ** 3, g = x.createRadialGradient(px, py, 0, px, py, s * 3);
+      g.addColorStop(0, `rgba(255,${205 + 40 * r()},${215 + 30 * r()},${0.35 + 0.5 * r()})`); g.addColorStop(0.3, 'rgba(255,79,116,.28)'); g.addColorStop(1, 'rgba(255,79,116,0)'); x.fillStyle = g; x.fillRect(px - 9, py - 9, 18, 18);
+    }
+  });
+
+  // the windows: parts of the recorded screen, drawn as they were
+  for (const box of document.querySelectorAll('[data-at]')) {
+    const d = box.dataset;
+    box.append(canvasOf(screenAt(mark(d.at)), { x0: +d.x, y0: +d.y, cols: +d.cols, lines: +d.lines, cw: +d.cw, ch: +d.ch }, 4));
+  }
+
+  // nothing may be cut off: the capture stops when a window reaches the edge of its tile
+  window.tooBig = () => [...document.querySelectorAll('.tile .win')].filter(w => w.offsetTop + w.offsetHeight > 392 || w.offsetLeft + w.offsetWidth > 640)
+    .map(w => w.closest('.tile').id + ': window ends at ' + (w.offsetLeft + w.offsetWidth) + ' x ' + (w.offsetTop + w.offsetHeight));
+  document.body.dataset.ready = '1';
+</script>
+</body>
+</html>
