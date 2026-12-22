@@ -13,6 +13,7 @@ import threading
 import platform
 import json
 import urllib.request
+import urllib.parse
 import urllib.error
 import csv
 from datetime import datetime, timedelta
@@ -110,9 +111,15 @@ RESET = '\033[0m'
 class IPIntelligence:
     """IP Geolocation and Threat Intelligence"""
 
-    def __init__(self):
+    PROVIDERS = ('ip-api', 'ip2location')
+
+    def __init__(self, provider=None, api_key=None):
         self.cache = {}  # {ip: {geo_data, threat_data, timestamp}}
         self.cache_ttl = 3600  # 1 hour cache
+        self.provider = (provider or os.environ.get('GEOIP_PROVIDER') or 'ip-api').strip().lower()
+        if self.provider not in self.PROVIDERS:
+            raise ValueError(f"Unsupported GeoIP provider: {self.provider!r}. Use 'ip-api' or 'ip2location'.")
+        self.api_key = api_key or os.environ.get('IP2LOCATION_API_KEY') or None
 
     def get_geolocation(self, ip):
         """Get geolocation for IP address using ip-api.com (free, no key needed)"""
@@ -135,28 +142,14 @@ class IPIntelligence:
             self.cache[ip] = {'geo': geo_data, 'timestamp': time.time()}
             return geo_data
 
-        try:
-            # ip-api.com free tier: 45 requests/minute
-            url = f"http://ip-api.com/json/{ip}?fields=status,country,countryCode,city,isp,org,as"
-            req = urllib.request.Request(url, headers={'User-Agent': 'DEATH-STAR/1.0'})
+        if self.provider == 'ip2location':
+            geo_data = self._get_ip2location(ip)
+        else:
+            geo_data = self._get_ip_api(ip)
 
-            with urllib.request.urlopen(req, timeout=2) as response:
-                data = json.loads(response.read().decode())
-
-                if data.get('status') == 'success':
-                    geo_data = {
-                        'country': data.get('country', 'Unknown'),
-                        'countryCode': data.get('countryCode', '??'),
-                        'city': data.get('city', 'Unknown'),
-                        'isp': data.get('isp', 'Unknown'),
-                        'org': data.get('org', ''),
-                        'as': data.get('as', ''),
-                        'threat': self._assess_threat(data)
-                    }
-                    self.cache[ip] = {'geo': geo_data, 'timestamp': time.time()}
-                    return geo_data
-        except (urllib.error.URLError, urllib.error.HTTPError, TimeoutError, json.JSONDecodeError):
-            pass
+        if geo_data is not None:
+            self.cache[ip] = {'geo': geo_data, 'timestamp': time.time()}
+            return geo_data
 
         # Fallback
         return {
@@ -166,6 +159,60 @@ class IPIntelligence:
             'isp': 'Unknown',
             'threat': 'UNKNOWN'
         }
+
+    def _fetch_json(self, url):
+        req = urllib.request.Request(url, headers={'User-Agent': 'DEATH-STAR/1.0'})
+        with urllib.request.urlopen(req, timeout=2) as response:
+            return json.loads(response.read().decode())
+
+    def _get_ip_api(self, ip):
+        """Look up an IP with ip-api.com (free, no key needed)"""
+        try:
+            # ip-api.com free tier: 45 requests/minute
+            url = f"http://ip-api.com/json/{ip}?fields=status,country,countryCode,city,isp,org,as"
+            data = self._fetch_json(url)
+
+            if data.get('status') == 'success':
+                return {
+                    'country': data.get('country', 'Unknown'),
+                    'countryCode': data.get('countryCode', '??'),
+                    'city': data.get('city', 'Unknown'),
+                    'isp': data.get('isp', 'Unknown'),
+                    'org': data.get('org', ''),
+                    'as': data.get('as', ''),
+                    'threat': self._assess_threat(data)
+                }
+        except (urllib.error.URLError, urllib.error.HTTPError, TimeoutError, json.JSONDecodeError):
+            pass
+        return None
+
+    def _get_ip2location(self, ip):
+        """Look up an IP with IP2Location.io over HTTPS (keyless or with an API key)"""
+        try:
+            url = f"https://api.ip2location.io/?ip={urllib.parse.quote(ip)}"
+            if self.api_key:
+                url += f"&key={urllib.parse.quote(self.api_key)}"
+            data = self._fetch_json(url)
+
+            if not isinstance(data, dict) or 'error' in data or not data.get('country_code'):
+                return None
+
+            asn = data.get('asn') or ''
+            as_name = data.get('as') or ''
+            geo_data = {
+                'country': data.get('country_name') or 'Unknown',
+                'countryCode': data.get('country_code') or '??',
+                'city': data.get('city_name') or 'Unknown',
+                # Free and keyless responses do not include isp
+                'isp': data.get('isp') or 'Unknown',
+                'org': as_name,
+                'as': f"AS{asn} {as_name}".strip() if asn else as_name,
+            }
+            geo_data['threat'] = self._assess_threat(geo_data)
+            return geo_data
+        except (urllib.error.URLError, urllib.error.HTTPError, TimeoutError, json.JSONDecodeError, ValueError):
+            pass
+        return None
 
     def _assess_threat(self, geo_data):
         """Basic threat assessment based on ISP/Org"""
@@ -190,7 +237,7 @@ class IPIntelligence:
 class FirewallLogParser:
     """Parse firewall logs and detect port scans"""
 
-    def __init__(self, log_path=None, demo_mode=False, enable_logging=True):
+    def __init__(self, log_path=None, demo_mode=False, enable_logging=True, geo_provider=None, ip2location_key=None):
         self.platform = sys.platform
         self.log_path = log_path or self._get_default_log_path()
         self.ip_tracking = {}  # {ip: [(port, timestamp), ...]}
@@ -199,7 +246,7 @@ class FirewallLogParser:
         self.running = False
         self.connections = deque(maxlen=20)
         self.demo_mode = demo_mode
-        self.ip_intel = IPIntelligence()
+        self.ip_intel = IPIntelligence(provider=geo_provider, api_key=ip2location_key)
 
         # Attack logging to CSV
         self.enable_logging = enable_logging
@@ -1186,7 +1233,8 @@ class Dashboard:
         "skittles": {"name": "Skittles", "globe": "bright_green", "feed": "bright_yellow", "stats": "bright_magenta", "skittles": True},
     }
 
-    def __init__(self, rotation_period=30, theme="matrix", log_path=None, demo_mode=False):
+    def __init__(self, rotation_period=30, theme="matrix", log_path=None, demo_mode=False,
+                 geo_provider=None, ip2location_key=None):
         self.term = Terminal()
         self.rotation_period = rotation_period
         self.start_time = time.time()
@@ -1224,7 +1272,8 @@ class Dashboard:
         self.sys_info_update_interval = 2.0  # Update every 2 seconds
 
         # Initialize firewall log parser
-        self.log_parser = FirewallLogParser(log_path, demo_mode=demo_mode)
+        self.log_parser = FirewallLogParser(log_path, demo_mode=demo_mode,
+                                            geo_provider=geo_provider, ip2location_key=ip2location_key)
         self.use_real_logs = self._verify_firewall_logging_active() or demo_mode
 
     def _verify_firewall_logging_active(self):
@@ -2310,6 +2359,11 @@ def main():
                         help="Enable demo mode with simulated attack traffic")
     parser.add_argument("--demo-screenshot", action="store_true",
                         help="Enable screenshot demo mode with immediate diverse fake data (perfect for README photos)")
+    parser.add_argument("--geo-provider", choices=["ip-api", "ip2location"],
+                        default=os.environ.get("GEOIP_PROVIDER", "ip-api"),
+                        help="GeoIP provider: ip-api (default) or ip2location (default: GEOIP_PROVIDER or ip-api)")
+    parser.add_argument("--ip2location-key", type=str, default=None,
+                        help="IP2Location.io API key (optional, falls back to IP2LOCATION_API_KEY)")
     args = parser.parse_args()
 
     # DEATH STAR pixelate-in effect
@@ -2434,7 +2488,8 @@ def main():
 
     # Use screenshot demo mode if specified, otherwise regular demo
     demo_mode = args.demo or args.demo_screenshot
-    dashboard = Dashboard(rotation_period=args.rotation, theme=args.theme, log_path=args.log_path, demo_mode=demo_mode)
+    dashboard = Dashboard(rotation_period=args.rotation, theme=args.theme, log_path=args.log_path, demo_mode=demo_mode,
+                          geo_provider=args.geo_provider, ip2location_key=args.ip2location_key)
 
     # Only show setup instructions if firewall logs are NOT configured
     if not args.demo and not args.demo_screenshot and not dashboard.use_real_logs:
